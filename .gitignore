@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+ops/synapse-data/*
+!ops/synapse-data/.gitkeep
+*.log
+.DS_Store
+
+__pycache__/
+*.pyc
+
+backups/

@@ -1,0 +1,9 @@
+node_modules
+npm-debug.log*
+dist
+.env
+ops/synapse-data
+.git
+*.zip
+server-backup-*
+backups

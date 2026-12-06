@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080708" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="MAKABRA. Prywatna komunikacja end-to-end." />
+  <meta name="referrer" content="no-referrer" />
+  <title>MAKABRA | Secure Communications</title>
+  <link rel="icon" type="image/png" href="/assets/makabra-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <section id="login-view" class="login-screen">
+      <div class="login-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <div class="art-glow"></div>
+        <div class="art-monogram">M</div>
+        <div class="art-wordmark">MAKABRA<span> / BLACK PROJECT</span></div>
+        <p class="art-caption">PRIVATE COMMUNICATIONS INFRASTRUCTURE</p>
+      </div>
+      <div class="login-panel">
+        <div class="mobile-brand"><img src="/assets/makabra-192.png" alt="MAKABRA"/><span>MAKABRA</span></div>
+        <div class="eyebrow"><span class="live-dot"></span> SECURE ACCESS GATE</div>
+        <h1>Twoja komunikacja.<br/><em>Twoje klucze.</em></h1>
+        <p class="muted intro">Połącz się z prywatnym serwerem. Szyfrowanie E2E działa na urządzeniu, zanim wiadomość opuści przeglądarkę.</p>
+        <form id="login-form" autocomplete="on">
+          <label for="homeserver">PRYWATNY SERWER TEJ INSTANCJI</label>
+          <input id="homeserver" name="homeserver" type="url" inputmode="url" placeholder="Adres prywatnej instancji" readonly required />
+          <label for="username">IDENTYFIKATOR UŻYTKOWNIKA</label>
+          <input id="username" name="username" type="text" placeholder="@uzytkownik:twojadomena.pl" autocomplete="username" required />
+          <label for="account-password">HASŁO KONTA</label>
+          <input id="account-password" name="account-password" type="password" autocomplete="current-password" minlength="1" required />
+          <label for="storage-password">LOKALNE HASŁO MAGAZYNU KLUCZY</label>
+          <input id="storage-password" name="storage-password" type="password" autocomplete="off" minlength="16" required />
+          <div class="field-hint">Oddzielne od hasła konta. Chroni lokalny magazyn kryptograficzny w przeglądarce. Nie jest wysyłane do serwera.</div>
+          <button class="btn btn-primary btn-wide" type="submit" id="login-button"><span>OTWÓRZ BEZPIECZNĄ SESJĘ</span><b>↗</b></button>
+          <div id="login-status" class="status-line" role="status" aria-live="polite"></div>
+        </form>
+        <div class="login-foot"><span>◆ RUST CRYPTO / WASM</span><span>◆ STRICT DEVICE TRUST</span></div>
+        <p class="tiny-note">Dostęp wymaga konta utworzonego przez administratora serwera. Publiczna rejestracja jest wyłączona.</p>
+      </div>
+    </section>
+
+    <section id="messenger-view" class="messenger hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-brand">
+          <img src="/assets/makabra-192.png" alt="" />
+          <div><strong>MAKABRA</strong><small>SECURE MESSENGER</small></div>
+          <span class="brand-version">2.0</span>
+        </div>
+        <div class="account-card">
+          <div class="avatar" id="account-avatar">M</div>
+          <div class="account-meta"><strong id="account-name">Użytkownik</strong><small id="account-device">Urządzenie</small></div>
+          <span class="online-indicator" title="Połączono"></span>
+        </div>
+        <div class="side-actions">
+          <button id="new-chat-button" class="btn btn-primary btn-wide"><span>＋ NOWA ROZMOWA</span></button>
+        </div>
+        <div class="list-heading"><span>ROZMOWY</span><span id="room-count">00</span></div>
+        <div id="rooms-list" class="rooms-list" role="list"></div>
+        <div id="invites-heading" class="list-heading hidden"><span>ZAPROSZENIA</span><span id="invite-count">00</span></div>
+        <div id="invites-list" class="invites-list hidden" role="list"></div>
+        <div class="sidebar-bottom">
+          <div class="security-mini"><span class="secure-icon">◈</span><div><strong>STRICT MODE</strong><small id="strict-state">Oczekuje na kontrolę</small></div><i></i></div>
+          <button id="security-button" class="side-link">⌑ <span>Centrum bezpieczeństwa</span></button>
+          <button id="logout-button" class="side-link logout-link">↪ <span>Zakończ sesję</span></button>
+        </div>
+      </aside>
+
+      <main class="chat-main">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Otwórz menu">☰</button>
+          <div class="topbar-title"><span class="eyebrow">PRIVATE CHANNEL</span><strong id="topbar-room-title">BRAK AKTYWNEJ ROZMOWY</strong></div>
+          <div class="topbar-right"><span class="connection-label"><i></i><b id="connection-state">CONNECTING</b></span><button class="icon-button" id="lock-button" title="Zablokuj i zakończ sesję">⏻</button></div>
+        </header>
+
+        <section id="empty-state" class="empty-state">
+          <div class="empty-orbit"><div class="orbit-ring"></div><div class="orbit-m">M</div><span class="orbit-pulse"></span></div>
+          <span class="eyebrow">END-TO-END ENCRYPTED</span>
+          <h2>Łączność bez<br/><em>zbędnych świadków.</em></h2>
+          <p>Wybierz rozmowę lub utwórz nowy kanał prywatny. Serwer przekazuje zaszyfrowane pakiety, a klucze pozostają na urządzeniach.</p>
+          <button class="btn btn-secondary" id="empty-new-chat">＋ UTWÓRZ ROZMOWĘ</button>
+          <div class="empty-specs"><span><b>A</b> AES / MEGOLM</span><span><b>R</b> RUST CRYPTO</span><span><b>V</b> DEVICE VERIFICATION</span></div>
+        </section>
+
+        <section id="chat-view" class="chat-view hidden">
+          <div class="chat-heading">
+            <div class="peer-avatar" id="peer-avatar">?</div>
+            <div class="peer-details"><h2 id="peer-name">Rozmówca</h2><p id="room-security-label"><span class="status-dot warn"></span> Sprawdzanie szyfrowania…</p></div>
+            <div class="chat-tools"><button id="verify-peer-button" class="btn btn-outline btn-small">WERYFIKUJ</button><button id="room-info-button" class="icon-button" title="Informacje o rozmowie">ⓘ</button></div>
+          </div>
+          <div id="unverified-banner" class="security-banner hidden" role="status">
+            <div class="banner-symbol">!</div><div><strong>WERYFIKACJA WYMAGANA</strong><p>Tryb ścisły blokuje przekazywanie kluczy niezweryfikowanym urządzeniom. Porównaj kod bezpieczeństwa z rozmówcą.</p></div>
+            <button id="banner-verify-button" class="btn btn-outline btn-small">SPRAWDŹ</button>
+          </div>
+          <div id="timeline" class="timeline" aria-live="polite"></div>
+          <form id="composer-form" class="composer">
+            <div class="composer-note"><span>◈</span> WIADOMOŚĆ ZOSTANIE ZASZYFROWANA NA TYM URZĄDZENIU</div>
+            <div class="composer-row"><textarea id="message-input" rows="1" maxlength="4000" placeholder="Napisz bezpieczną wiadomość…" disabled></textarea><button id="send-button" class="send-button" type="submit" disabled aria-label="Wyślij wiadomość">↑</button></div>
+            <div class="composer-foot"><span>TEKSTOWY KANAŁ E2E</span><span id="char-count">0 / 4000</span></div>
+          </form>
+        </section>
+      </main>
+
+      <aside id="security-drawer" class="security-drawer hidden">
+        <div class="drawer-head"><div><span class="eyebrow">TRUST & IDENTITY</span><h2>Centrum bezpieczeństwa</h2></div><button id="close-security" class="icon-button">×</button></div>
+        <div class="security-score"><div class="score-mark">M</div><div><strong id="crypto-engine-name">RUST CRYPTO</strong><small id="crypto-engine-version">Inicjalizacja…</small></div></div>
+        <div class="security-row"><span>Tożsamość cross-signing</span><b id="cross-signing-state">NIESPRAWDZONA</b></div>
+        <div class="security-row"><span>Izolacja urządzeń</span><b class="good">ONLY SIGNED</b></div>
+        <div class="security-row"><span>Federacja</span><b>WYŁĄCZONA</b></div>
+        <div class="security-row"><span>Token dostępu</span><b>TYLKO W PAMIĘCI</b></div>
+        <div class="drawer-callout"><strong>PIERWSZA KONFIGURACJA</strong><p>Skonfiguruj szyfrowany magazyn sekretów i klucze cross-signing. Następnie zweryfikuj urządzenia rozmówcy.</p><button id="setup-identity-button" class="btn btn-primary btn-wide">KONFIGURUJ TOŻSAMOŚĆ</button></div>
+        <div class="drawer-note">Klucze kryptograficzne przechowuje Rust Crypto w IndexedDB zaszyfrowanym osobnym hasłem lokalnym. Administrator serwera nie otrzymuje hasła lokalnego ani kluczy prywatnych.</div>
+      </aside>
+    </section>
+
+    <div id="modal-layer" class="modal-layer hidden">
+      <section id="new-chat-modal" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="new-chat-title">
+        <button class="modal-close" data-close-modal>×</button>
+        <span class="eyebrow">PRIVATE CHANNEL SETUP</span><h2 id="new-chat-title">Nowa rozmowa</h2>
+        <p class="muted">Podaj dokładny identyfikator Matrix odbiorcy. Pokój zostanie utworzony z szyfrowaniem E2E od początku.</p>
+        <label for="recipient-id">IDENTYFIKATOR ROZMÓWCY</label><input id="recipient-id" placeholder="@osoba:twojadomena.pl" autocomplete="off" />
+        <div id="new-chat-status" class="status-line"></div>
+        <button id="create-room-button" class="btn btn-primary btn-wide">UTWÓRZ ZASZYFROWANY POKÓJ</button>
+      </section>
+
+      <section id="recovery-modal" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="recovery-title">
+        <span class="eyebrow">SECRET STORAGE INITIALIZATION</span><h2 id="recovery-title">Zabezpiecz klucz odzyskiwania</h2>
+        <p class="muted">To jedyny moment, w którym zobaczysz nowy klucz odzyskiwania. Zapisz go poza komputerem. Serwer przechowuje kopię kluczy sesji wyłącznie w postaci zaszyfrowanej.</p>
+        <div id="recovery-key-value" class="recovery-code"></div>
+        <button id="copy-recovery-key" class="btn btn-outline btn-wide">KOPIUJ KLUCZ</button>
+        <label class="checkline"><input id="recovery-confirm" type="checkbox"/><span>Zapisałem klucz w bezpiecznym, offline miejscu.</span></label>
+        <div id="recovery-status" class="status-line"></div>
+        <div class="modal-actions"><button id="cancel-recovery-button" class="btn btn-secondary">ANULUJ</button><button id="confirm-recovery-button" class="btn btn-primary" disabled>ZATWIERDŹ I UTWÓRZ MAGAZYN</button></div>
+      </section>
+
+      <section id="secret-storage-key-modal" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="secret-storage-key-title">
+        <span class="eyebrow">SECRET STORAGE UNLOCK</span><h2 id="secret-storage-key-title">Odblokuj magazyn sekretów</h2>
+        <p class="muted">Wprowadź zapisany wcześniej klucz odzyskiwania Matrix. Klucz zostanie sprawdzony lokalnie i pozostanie wyłącznie w pamięci aktywnej sesji. Nie wpisuj tutaj hasła konta ani lokalnego hasła magazynu.</p>
+        <label for="secret-storage-key-input">KLUCZ ODZYSKIWANIA MATRIX</label>
+        <input id="secret-storage-key-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wklej klucz odzyskiwania…" />
+        <div id="secret-storage-key-status" class="status-line"></div>
+        <div class="modal-actions"><button id="secret-storage-key-cancel" class="btn btn-secondary" type="button">ANULUJ</button><button id="secret-storage-key-confirm" class="btn btn-primary" type="button">ODBLOKUJ</button></div>
+      </section>
+
+      <section id="uia-modal" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="uia-title">
+        <span class="eyebrow">SERVER AUTHORIZATION</span><h2 id="uia-title">Potwierdź konfigurację</h2>
+        <p class="muted">Serwer wymaga ponownego potwierdzenia hasła konta, aby opublikować klucze podpisujące. Hasło zostanie użyte wyłącznie do tej operacji.</p>
+        <label for="uia-password">HASŁO KONTA</label><input id="uia-password" type="password" autocomplete="current-password" />
+        <div class="modal-actions"><button id="uia-cancel" class="btn btn-secondary">ANULUJ</button><button id="uia-confirm" class="btn btn-primary">POTWIERDŹ</button></div>
+      </section>
+
+      <section id="sas-modal" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="sas-title">
+        <span class="eyebrow">INTERACTIVE DEVICE VERIFICATION</span><h2 id="sas-title">Porównaj znaki bezpieczeństwa</h2>
+        <p class="muted">Porównaj dokładnie te same znaki na obu urządzeniach, korzystając z niezależnego kanału. Nie zatwierdzaj, jeśli choć jeden znak się różni.</p>
+        <div id="sas-emojis" class="sas-emojis"></div>
+        <div id="sas-numbers" class="sas-numbers"></div>
+        <div id="sas-status" class="status-line"></div>
+        <div class="modal-actions"><button id="sas-mismatch" class="btn btn-danger">NIEZGODNE</button><button id="sas-match" class="btn btn-primary">ZGODNE</button></div>
+      </section>
+
+      <section id="incoming-verification-modal" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="incoming-verification-title">
+        <span class="eyebrow">INCOMING TRUST REQUEST</span><h2 id="incoming-verification-title">Prośba o weryfikację</h2>
+        <p class="muted" id="incoming-verification-copy">Inne urządzenie prosi o porównanie kodu bezpieczeństwa.</p>
+        <div class="modal-actions"><button id="decline-verification" class="btn btn-danger">ODRZUĆ</button><button id="accept-verification" class="btn btn-primary">AKCEPTUJ</button></div>
+      </section>
+
+      <section id="room-info-modal" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="room-info-title">
+        <button class="modal-close" data-close-modal>×</button><span class="eyebrow">ENCRYPTED ROOM DETAILS</span><h2 id="room-info-title">Informacje o pokoju</h2>
+        <div class="security-row"><span>Room ID</span><b id="info-room-id">—</b></div>
+        <div class="security-row"><span>Algorytm pokoju</span><b>MEGOLM V1</b></div>
+        <div class="security-row"><span>Transport urządzenie–urządzenie</span><b>OLM / RUST CRYPTO</b></div>
+        <div class="security-row"><span>Weryfikacja</span><b id="info-room-trust">—</b></div>
+        <button class="btn btn-secondary btn-wide" data-close-modal>ZAMKNIJ</button>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
